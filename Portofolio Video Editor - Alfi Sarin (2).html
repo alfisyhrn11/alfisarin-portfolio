@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALFI SARIN | Video Editor (@alfisarin_ × @sarin.19 × @sarin_edits)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js untuk Sound Effect & Synthesizer Audio Real-time -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#09090b',
+                            card: '#121216',
+                            border: '#27272a',
+                            accent: '#ef4444',
+                            glow: '#dc2626'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
+        
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #f87171 0%, #ef4444 50%, #b91c1c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* =========================================================
+           ANIMASI MOTION SHOWREEL & TRANSISI SINEMATIK
+           ========================================================= */
+        @keyframes slamIn {
+            0% { opacity: 0; transform: scale(1.65) translateY(20px); filter: blur(12px); }
+            70% { opacity: 1; transform: scale(0.96) translateY(0); filter: blur(0px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+        }
+        @keyframes slideUpReveal {
+            0% { opacity: 0; transform: translateY(45px) skewY(2deg); }
+            100% { opacity: 1; transform: translateY(0) skewY(0deg); }
+        }
+        @keyframes cardPopIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(25px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes shutterWipe {
+            0% { transform: scaleX(0); transform-origin: left; }
+            45% { transform: scaleX(1); transform-origin: left; }
+            55% { transform: scaleX(1); transform-origin: right; }
+            100% { transform: scaleX(0); transform-origin: right; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            70% { transform: scale(1.18); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        @keyframes scanlineMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(400%); }
+        }
+
+        .anim-slam { animation: slamIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-slide-up { animation: slideUpReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-pop { animation: cardPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .anim-shutter { animation: shutterWipe 0.65s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        .anim-float { animation: floatSlow 3.5s ease-in-out infinite; }
+        .anim-ring { animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite; }
+    </style>
+</head>
+<body class="bg-brand-dark text-zinc-100 font-sans antialiased selection:bg-red-500/30 selection:text-red-200 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-zinc-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Identity -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 to-zinc-800 p-[1px] shadow-lg shadow-red-600/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-zinc-950 rounded-[11px] flex items-center justify-center font-display font-bold text-sm tracking-tighter text-white">
+                            S<span class="text-red-500">⊗</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+                            ALFI SARIN
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] text-zinc-400 font-medium tracking-wider mt-0.5">
+                            @alfisarin_ <span class="text-pink-500">×</span> @sarin_edits7 <span class="text-red-500">×</span> @sarin.19 <span class="text-cyan-400">×</span> @sarin_edits
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+                    <a href="#tentang" class="hover:text-white transition-colors">Semua Akun</a>
+                    <a href="#karya" class="hover:text-white transition-colors">Karya Edit</a>
+                    <a href="#keahlian" class="hover:text-white transition-colors">Workflow</a>
+                    <a href="#kontak" class="hover:text-white transition-colors">Kolaborasi</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openCustomizeModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm transition-all shadow-md" title="Atur Foto Profil & Tambah Karya">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-400"></i>
+                        <span class="hidden lg:inline">Kelola Aset</span>
+                    </button>
+                    <button onclick="openMotionShowreel()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-red-600/20 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white font-semibold text-xs sm:text-sm transition-all shadow-md">
+                        <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Play Motion</span>
+                        <span class="sm:hidden">Motion</span>
+                    </button>
+                    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-zinc-950 font-semibold text-xs sm:text-sm hover:bg-zinc-200 transition-all shadow-md">
+                        <span>Hire Me</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-800 px-4 pt-2 pb-6 space-y-3">
+            <button onclick="openMotionShowreel(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full text-left py-2 text-sm font-semibold text-red-400 flex items-center gap-2">
+                <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                <span>Putar Video Motion Portofolio (+ SFX)</span>
+            </button>
+            <button onclick="openCustomizeModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full text-left py-2 text-sm font-semibold text-amber-400 flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                <span>Upload Foto Profil & Tambah Karya</span>
+            </button>
+            <a href="#tentang" class="block py-2 text-sm font-medium text-zinc-300 hover:text-white">Semua Akun & Profil</a>
+            <a href="#karya" class="block py-2 text-sm font-medium text-zinc-300 hover:text-white">Karya Edit</a>
+            <a href="#keahlian" class="block py-2 text-sm font-medium text-zinc-300 hover:text-white">Workflow & Tools</a>
+            <a href="#kontak" class="block py-2 text-sm font-medium text-red-400 font-semibold">Mulai Kolaborasi →</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 grid-bg overflow-hidden">
+        <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[320px] bg-red-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+                <!-- Collab Pill Badge -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs sm:text-sm text-zinc-300 mb-6 shadow-xl">
+                    <span class="flex h-2 w-2 rounded-full bg-red-500 animate-ping"></span>
+                    <span class="text-pink-400 font-semibold">@alfisarin_</span>
+                    <span class="text-zinc-500">×</span>
+                    <span class="text-fuchsia-400 font-semibold">@sarin_edits7</span>
+                    <span class="text-zinc-500">×</span>
+                    <span class="text-red-400 font-semibold">@sarin.19</span>
+                    <span class="text-zinc-500">×</span>
+                    <span class="text-cyan-400 font-semibold">@sarin_edits</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] mb-6">
+                    <span class="text-gradient">Crafting High-Retention</span><br>
+                    <span class="text-gradient-accent">Visual Stories & Edits.</span>
+                </h1>
+
+                <p class="text-zinc-400 text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed mb-8">
+                    Halo, saya <strong class="text-zinc-200 font-semibold">Alfi Sarin</strong>. Menggabungkan estetika personal dari <span class="text-zinc-200 underline decoration-pink-500/50">@alfisarin_</span>, galeri Reels <span class="text-zinc-200 underline decoration-fuchsia-500/50">@sarin_edits7</span>, arsip utama <span class="text-zinc-200 underline decoration-red-500/50">@sarin.19</span>, serta *velocity & fandom edits* di TikTok & YouTube <span class="text-zinc-200 underline decoration-cyan-400/50">@sarin_edits</span>.
+                </p>
+
+                <!-- 5 Platform Quick Access Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 w-full max-w-4xl">
+                    <button onclick="openMotionShowreel()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-red-600/30 ring-1 ring-white/20">
+                        <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                        <span>Putar Motion Showreel (+ SFX)</span>
+                    </button>
+                    <a href="#karya" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-xs sm:text-sm transition-all">
+                        <i data-lucide="play" class="w-4 h-4 fill-current text-red-500"></i>
+                        <span>Lihat Karya</span>
+                    </a>
+                    <a href="https://instagram.com/alfisarin_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium text-xs sm:text-sm transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4 text-pink-500"></i>
+                        <span>IG @alfisarin_</span>
+                    </a>
+                    <a href="https://instagram.com/sarin_edits7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium text-xs sm:text-sm transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4 text-fuchsia-400"></i>
+                        <span>IG @sarin_edits7</span>
+                    </a>
+                    <a href="https://youtube.com/@sarin.19" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium text-xs sm:text-sm transition-all">
+                        <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i>
+                        <span>YT @sarin.19</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium text-xs sm:text-sm transition-all">
+                        <i data-lucide="music-2" class="w-4 h-4 text-cyan-400"></i>
+                        <span>TikTok @sarin_edits</span>
+                    </a>
+                    <a href="https://youtube.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-medium text-xs sm:text-sm transition-all">
+                        <i data-lucide="youtube" class="w-4 h-4 text-rose-500"></i>
+                        <span>YT @sarin_edits</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-12 mt-14 pt-8 border-t border-zinc-800/80 w-full max-w-2xl">
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">5 <span class="text-red-500">HUBS</span></div>
+                        <div class="text-xs sm:text-sm text-zinc-500 mt-1">2 IG, TikTok & 2 YT Channels</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">9:16 <span class="text-zinc-600">/</span> 16:9</div>
+                        <div class="text-xs sm:text-sm text-zinc-500 mt-1">Shorts, Reels & Landscape</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">1080p<span class="text-red-500">60</span></div>
+                        <div class="text-xs sm:text-sm text-zinc-500 mt-1">High-FPS Smooth Render</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5-Account Ecosystem with Profile Avatars -->
+    <section id="tentang" class="py-16 sm:py-24 border-t border-zinc-900 bg-zinc-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-red-500">Creator Ecosystem</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">5 Profil & Kanal Resmi</h2>
+                </div>
+                <p class="text-zinc-400 text-sm sm:text-base max-w-md">
+                    Klik kartu atau ikon tautan untuk membuka langsung profil Instagram, TikTok, dan YouTube resmi saya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+                <!-- 1. Instagram @alfisarin_ -->
+                <div class="group relative rounded-3xl bg-brand-card border border-brand-border p-5 hover:border-pink-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-[2px] shadow-lg">
+                                <img id="avatar-ig" alt="Foto Profil @alfisarin_" class="w-full h-full object-cover rounded-full bg-zinc-900">
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center">
+                                    <i data-lucide="instagram" class="w-3 h-3 text-pink-500"></i>
+                                </span>
+                            </div>
+                            <a href="https://instagram.com/alfisarin_" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white hover:bg-pink-600 transition-colors" title="Buka Instagram @alfisarin_">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white">@alfisarin_</h3>
+                        <p class="text-xs text-pink-400 font-medium mb-2.5">Instagram • Personal</p>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                            Identitas personal kreator, cuplikan *behind-the-scenes*, dan kontak DM utama.
+                        </p>
+                    </div>
+                    <a href="https://instagram.com/alfisarin_" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-center text-xs font-semibold text-zinc-200 transition-colors">
+                        Kunjungi IG
+                    </a>
+                </div>
+
+                <!-- 2. Instagram @sarin_edits7 -->
+                <div class="group relative rounded-3xl bg-brand-card border border-brand-border p-5 hover:border-fuchsia-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-fuchsia-500 via-purple-500 to-pink-500 p-[2px] shadow-lg">
+                                <img id="avatar-ig-edits" alt="Foto Profil @sarin_edits7" class="w-full h-full object-cover rounded-full bg-zinc-900">
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center">
+                                    <i data-lucide="instagram" class="w-3 h-3 text-fuchsia-400"></i>
+                                </span>
+                            </div>
+                            <a href="https://instagram.com/sarin_edits7" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white hover:bg-fuchsia-600 transition-colors" title="Buka Instagram @sarin_edits7">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white">@sarin_edits7</h3>
+                        <p class="text-xs text-fuchsia-400 font-medium mb-2.5">Instagram • Reels & Edits</p>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                            Galeri khusus Instagram Reels, transisi visual, dan rilis editan pendek beresolusi tinggi.
+                        </p>
+                    </div>
+                    <a href="https://instagram.com/sarin_edits7" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-center text-xs font-semibold text-zinc-200 transition-colors">
+                        Kunjungi IG Edits
+                    </a>
+                </div>
+
+                <!-- 3. YouTube @sarin.19 -->
+                <div class="group relative rounded-3xl bg-brand-card border border-brand-border p-5 hover:border-red-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-red-600 to-red-400 p-[2px] shadow-lg">
+                                <img id="avatar-yt-main" alt="Foto Profil @sarin.19" class="w-full h-full object-cover rounded-full bg-zinc-900">
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center">
+                                    <i data-lucide="youtube" class="w-3 h-3 text-red-500"></i>
+                                </span>
+                            </div>
+                            <a href="https://youtube.com/@sarin.19" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white hover:bg-red-600 transition-colors" title="Buka YouTube @sarin.19">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white">@sarin.19</h3>
+                        <p class="text-xs text-red-400 font-medium mb-2.5">YouTube • Main Archive</p>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                            Kanal utama karya video editing baik format vertikal Shorts maupun layar lebar 16:9.
+                        </p>
+                    </div>
+                    <a href="https://youtube.com/@sarin.19" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-center text-xs font-semibold text-zinc-200 transition-colors">
+                        Kunjungi YouTube
+                    </a>
+                </div>
+
+                <!-- 4. TikTok @sarin_edits -->
+                <div class="group relative rounded-3xl bg-brand-card border border-brand-border p-5 hover:border-cyan-400/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-cyan-400 via-zinc-700 to-rose-500 p-[2px] shadow-lg">
+                                <img id="avatar-tt-edits" alt="Foto Profil TikTok @sarin_edits" class="w-full h-full object-cover rounded-full bg-zinc-900">
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center">
+                                    <i data-lucide="music-2" class="w-3 h-3 text-cyan-400"></i>
+                                </span>
+                            </div>
+                            <a href="https://www.tiktok.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-zinc-950 hover:bg-cyan-400 transition-colors" title="Buka TikTok @sarin_edits">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white">@sarin_edits</h3>
+                        <p class="text-xs text-cyan-400 font-medium mb-2.5">TikTok • Velocity & Edits</p>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                            Akun khusus *velocity edits*, transisi cepat, sinkronisasi *beat* FYP, dan karakter populer.
+                        </p>
+                    </div>
+                    <a href="https://www.tiktok.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-center text-xs font-semibold text-zinc-200 transition-colors">
+                        Kunjungi TikTok
+                    </a>
+                </div>
+
+                <!-- 5. YouTube @sarin_edits -->
+                <div class="group relative rounded-3xl bg-brand-card border border-brand-border p-5 hover:border-rose-500/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="relative w-14 h-14 rounded-full bg-gradient-to-tr from-rose-600 to-amber-500 p-[2px] shadow-lg">
+                                <img id="avatar-yt-edits" alt="Foto Profil YouTube @sarin_edits" class="w-full h-full object-cover rounded-full bg-zinc-900">
+                                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center">
+                                    <i data-lucide="youtube" class="w-3 h-3 text-rose-500"></i>
+                                </span>
+                            </div>
+                            <a href="https://youtube.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white hover:bg-rose-600 transition-colors" title="Buka YouTube @sarin_edits">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white">@sarin_edits</h3>
+                        <p class="text-xs text-rose-400 font-medium mb-2.5">YouTube • Edits Shorts & HD</p>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-4">
+                            Versi resolusi tinggi 60fps dari karya *edits* di YouTube Shorts maupun kompilasi khusus.
+                        </p>
+                    </div>
+                    <a href="https://youtube.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-center text-xs font-semibold text-zinc-200 transition-colors">
+                        Kunjungi YT Edits
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Showcase Section -->
+    <section id="karya" class="py-16 sm:py-24 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-red-500">Curated Works</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Portofolio Video Pilihan</h2>
+                    <p class="text-zinc-400 text-sm sm:text-base mt-2">
+                        Kumpulan karya dari <span class="text-zinc-200">@sarin_edits</span>, <span class="text-zinc-200">@sarin_edits7</span>, <span class="text-zinc-200">@sarin.19</span>, dan <span class="text-zinc-200">@alfisarin_</span>.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-zinc-900 border border-zinc-800 gap-1 self-start lg:self-auto" role="tablist">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-red-600 text-white shadow-sm">
+                        Semua Karya
+                    </button>
+                    <button onclick="filterProjects('shorts')" data-filter="shorts" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-white">
+                        TikTok / Shorts (9:16)
+                    </button>
+                    <button onclick="filterProjects('landscape')" data-filter="landscape" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-white">
+                        Landscape (16:9)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Action Bar Tambah Karya -->
+            <div class="mt-8 flex justify-center">
+                <button onclick="openCustomizeModal('karya')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs sm:text-sm font-semibold text-zinc-200 transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-red-500"></i>
+                    <span>Tambah Link Video YouTube / TikTok / IG Baru</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editing Workflow & Tech Stack -->
+    <section id="keahlian" class="py-16 sm:py-24 border-t border-zinc-900 bg-zinc-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-red-500">Editing Craft</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Standar Produksi & Keahlian</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">
+                    Setiap potongan *frame* dirancang untuk mempertahankan perhatian penonton sejak detik pertama.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-6 rounded-3xl bg-brand-card border border-brand-border hover:border-zinc-700 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-5">
+                        <i data-lucide="scissors" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Dynamic Pacing & Cuts</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Sinkronisasi ketukan (*beat-sync*), *speed ramping*, dan transisi *match-cut* mulus untuk retensi tinggi.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-brand-card border border-brand-border hover:border-zinc-700 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Motion & Visual FX</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        *2.5D parallax*, *rotoscoping* bersih, *camera shake*, *glow accents*, dan *kinetic typography*.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-brand-card border border-brand-border hover:border-zinc-700 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-5">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Cinematic Color Grade</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Penyesuaian kontras, *tone* sinematik gelap, dan konsistensi warna antar-klip untuk tampilan profesional.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-brand-card border border-brand-border hover:border-zinc-700 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5">
+                        <i data-lucide="volume-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Sound Design & SFX</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        *Layering* efek suara *whoosh*, *riser*, *bass impact*, dan *mixing* vokal yang jernih dan bertenaga.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration & Contact Section -->
+    <section id="kontak" class="py-16 sm:py-24 border-t border-zinc-900 relative overflow-hidden">
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-red-600/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="rounded-3xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-800 p-6 sm:p-12 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
+                    <div class="lg:col-span-3 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-red-400">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            <span>Open for Commissions & Collabs</span>
+                        </div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+                            Siap Bikin Konten Kamu Naik Level?
+                        </h2>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                            Butuh editor untuk TikTok, YouTube Shorts, Instagram Reels, atau video lanskap 16:9? Hubungi langsung melalui Instagram <strong class="text-white">@alfisarin_</strong> atau salin handle resmi saya di bawah ini.
+                        </p>
+
+                        <!-- Quick Copy Handle Box -->
+                        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                            <button onclick="copyHandle('@alfisarin_')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-pink-400"></i>
+                                <span>@alfisarin_</span>
+                            </button>
+                            <button onclick="copyHandle('@sarin_edits7')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-fuchsia-400"></i>
+                                <span>@sarin_edits7</span>
+                            </button>
+                            <button onclick="copyHandle('@sarin.19')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-red-400"></i>
+                                <span>@sarin.19</span>
+                            </button>
+                            <button onclick="copyHandle('@sarin_edits')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all">
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                <span>@sarin_edits</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Quick Brief Form -->
+                    <div class="lg:col-span-2 bg-zinc-950/90 border border-zinc-800/90 rounded-2xl p-5 sm:p-6">
+                        <form id="collab-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Nama / Brand</label>
+                                <input type="text" required placeholder="Contoh: Budi / Studio Kreatif" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-red-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Format Video</label>
+                                <select class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-red-500 transition-colors">
+                                    <option value="TikTok / Shorts / Reels (9:16)">TikTok / Shorts / Reels (9:16)</option>
+                                    <option value="YouTube Landscape (16:9)">YouTube Landscape (16:9)</option>
+                                    <option value="Cinematic / Velocity Edit">Cinematic / Velocity Edit</option>
+                                    <option value="Paket Bulanan">Paket Konten Rutin</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Catatan Singkat</label>
+                                <textarea rows="2" required placeholder="Ceritakan konsep edit yang kamu inginkan..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-red-500 transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition-all shadow-lg shadow-red-600/20 flex items-center justify-center gap-2">
+                                <span>Kirim Brief Proyek</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 py-10 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <span class="font-display font-bold text-white tracking-tight">ALFI SARIN</span>
+                <span class="text-zinc-600">•</span>
+                <span class="text-xs text-zinc-400">@alfisarin_ × @sarin_edits7 × @sarin.19 × @sarin_edits</span>
+            </div>
+            <p class="text-xs text-zinc-500 text-center sm:text-right">
+                © 2026 Alfi Sarin Video Editing Portfolio. Dirancang untuk 1080p 60fps Storytelling.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Video Preview Modal -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-400 border border-red-500/30">
+                        1080p 60fps
+                    </span>
+                    <h3 id="modal-title" class="font-display font-bold text-base sm:text-lg text-white truncate">
+                        Judul Proyek
+                    </h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Tutup Preview" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <div id="modal-screen" class="relative w-full aspect-video rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden flex flex-col items-center justify-center text-center p-6">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-red-950/40 via-zinc-900 to-zinc-950"></div>
+                    <div class="relative z-10 max-w-lg space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center mx-auto text-red-500 animate-pulse">
+                            <i data-lucide="film" class="w-7 h-7"></i>
+                        </div>
+                        <p id="modal-desc" class="text-sm sm:text-base text-zinc-200 font-medium">
+                            Deskripsi teknis editing akan tampil di sini.
+                        </p>
+                        <p class="text-xs text-zinc-400">
+                            Tonton rilis penuhnya langsung di kanal resmi kreator:
+                        </p>
+                        <div id="modal-direct-link" class="pt-1"></div>
+                        <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
+                            <a href="https://www.tiktok.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition-all">
+                                <i data-lucide="music-2" class="w-3.5 h-3.5"></i>
+                                <span>TikTok @sarin_edits</span>
+                            </a>
+                            <a href="https://youtube.com/@sarin_edits" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-all">
+                                <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                                <span>YT @sarin_edits</span>
+                            </a>
+                            <a href="https://youtube.com/@sarin.19" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-red-300 border border-red-500/30 text-xs font-semibold transition-all">
+                                <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                                <span>YT @sarin.19</span>
+                            </a>
+                            <a href="https://instagram.com/sarin_edits7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-fuchsia-300 border border-fuchsia-500/30 text-xs font-semibold transition-all">
+                                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                                <span>IG @sarin_edits7</span>
+                            </a>
+                            <a href="https://instagram.com/alfisarin_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-pink-300 border border-pink-500/30 text-xs font-semibold transition-all">
+                                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                                <span>IG @alfisarin_</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                    <span class="text-zinc-500">Edited by Alfi Sarin</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-zinc-900 border border-zinc-700 text-white text-sm shadow-2xl">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MODAL KELOLA FOTO PROFIL & KARYA VIDEO (CUSTOMIZER STUDIO)
+         ========================================================================= -->
+    <div id="customize-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-2xl bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-amber-400"></i>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white">Studio Kustomisasi Portofolio</h3>
+                </div>
+                <button onclick="closeCustomizeModal()" aria-label="Tutup Studio" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+                <!-- Bagian 1: Upload Foto Profil Langsung -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold text-sm sm:text-base text-white">1. Upload Foto Profil & Logo Akun</h4>
+                        <button onclick="resetCustomAvatars()" class="text-xs text-zinc-400 hover:text-red-400 underline">Reset Default</button>
+                    </div>
+                    <p class="text-xs text-zinc-400">
+                        Pilih foto dari galeri perangkat untuk langsung diterapkan pada kartu akun dan Motion Showreel (tersimpan otomatis di browser ini).
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="cursor-pointer p-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800/80 border border-pink-500/30 flex flex-col items-center text-center gap-2 transition-colors">
+                            <span class="text-xs font-bold text-pink-400">@alfisarin_</span>
+                            <span class="px-3 py-1 rounded-lg bg-pink-600/20 text-[11px] text-pink-200 font-medium">Pilih Foto IG</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event, 'ig')">
+                        </label>
+                        <label class="cursor-pointer p-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800/80 border border-cyan-500/30 flex flex-col items-center text-center gap-2 transition-colors">
+                            <span class="text-xs font-bold text-cyan-400">@sarin_edits & 7</span>
+                            <span class="px-3 py-1 rounded-lg bg-cyan-600/20 text-[11px] text-cyan-200 font-medium">Pilih Logo Edits</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event, 'edits')">
+                        </label>
+                        <label class="cursor-pointer p-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800/80 border border-red-500/30 flex flex-col items-center text-center gap-2 transition-colors">
+                            <span class="text-xs font-bold text-red-400">@sarin.19</span>
+                            <span class="px-3 py-1 rounded-lg bg-red-600/20 text-[11px] text-red-200 font-medium">Pilih Logo S19</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event, 'ytMain')">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Bagian 2: Tambah Karya Video Baru -->
+                <div class="pt-4 border-t border-zinc-800 space-y-3">
+                    <h4 class="font-display font-bold text-sm sm:text-base text-white">2. Tambah Karya Video ke Portofolio</h4>
+                    <form onsubmit="handleAddProject(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Judul Video</label>
+                                <input id="new-proj-title" type="text" required placeholder="Contoh: Spider-Man Velocity 60fps" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Kanal / Sumber</label>
+                                <select id="new-proj-source" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500">
+                                    <option value="TikTok & YT @sarin_edits">TikTok & YT @sarin_edits</option>
+                                    <option value="YouTube @sarin.19">YouTube @sarin.19</option>
+                                    <option value="Instagram @sarin_edits7">Instagram @sarin_edits7</option>
+                                    <option value="Instagram @alfisarin_">Instagram @alfisarin_</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Format Rasio</label>
+                                <select id="new-proj-category" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500">
+                                    <option value="shorts">Shorts / Reels (9:16)</option>
+                                    <option value="landscape">Landscape (16:9)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Durasi</label>
+                                <input id="new-proj-duration" type="text" value="0:30" required class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label class="block text-xs text-zinc-400 mb-1">Link Video Asli</label>
+                                <input id="new-proj-url" type="url" placeholder="https://youtube.com/..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1">Deskripsi Teknik Edit</label>
+                            <input id="new-proj-desc" type="text" required placeholder="Contoh: Beat-sync velocity, camera shake, dan color grading gelap." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-red-500">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs sm:text-sm transition-colors">
+                            Simpan & Tampilkan di Portofolio
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         INTERACTIVE MOTION SHOWREEL PLAYER (16:9 + TONE.JS SFX ENGINE)
+         ========================================================================= -->
+    <div id="motion-showreel-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 backdrop-blur-xl p-2 sm:p-6">
+        <div class="relative w-full max-w-5xl bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+            <!-- Top Studio Header Bar -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-zinc-900/90 border-b border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-[11px] font-bold text-red-400">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        MOTION SHOWREEL • 16:9
+                    </span>
+                    <span id="reel-scene-label" class="hidden sm:inline text-xs font-mono text-zinc-400">
+                        SCENE 01 / 05 — INTRO
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="sfx-toggle-btn" onclick="toggleShowreelMute()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-emerald-400 border border-zinc-700 transition-colors">
+                        <i id="sfx-icon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                        <span id="sfx-text">SFX ON</span>
+                    </button>
+                    <button onclick="replayMotionShowreel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700 transition-colors" title="Putar Ulang">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Replay</span>
+                    </button>
+                    <button onclick="closeMotionShowreel()" aria-label="Tutup Motion Showreel" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-red-600 text-zinc-300 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 16:9 Viewport Stage -->
+            <div id="reel-stage" class="relative w-full aspect-video bg-[#070709] overflow-hidden select-none flex items-center justify-center">
+                <!-- Background Ambient Grid & Glow -->
+                <div class="absolute inset-0 grid-bg opacity-60"></div>
+                <div id="reel-ambient-glow" class="absolute w-[420px] h-[420px] bg-red-600/20 rounded-full blur-[110px] transition-all duration-700"></div>
+
+                <!-- Dynamic Scene Content Container -->
+                <div id="reel-content" class="relative z-10 w-full h-full flex items-center justify-center p-4 sm:p-10"></div>
+
+                <!-- Transition Shutter Wipe Overlay -->
+                <div id="reel-shutter" class="hidden absolute inset-0 z-30 pointer-events-none flex flex-col">
+                    <div class="w-full h-1/2 bg-gradient-to-r from-red-600 via-zinc-950 to-zinc-900"></div>
+                    <div class="w-full h-1/2 bg-gradient-to-l from-cyan-500 via-zinc-950 to-zinc-900"></div>
+                </div>
+
+                <!-- Flash Impact Overlay -->
+                <div id="reel-flash" class="opacity-0 pointer-events-none absolute inset-0 z-20 bg-white transition-opacity duration-200"></div>
+
+                <!-- HUD Timecode & Watermark -->
+                <div class="absolute top-3 left-4 z-20 flex items-center gap-2 text-[10px] sm:text-xs font-mono text-zinc-500">
+                    <span>REC ● 1080P 60FPS</span>
+                </div>
+                <div class="absolute top-3 right-4 z-20 text-[10px] sm:text-xs font-mono text-zinc-500">
+                    <span id="reel-timecode">00:00:00</span>
+                </div>
+            </div>
+
+            <!-- Timeline Scrubber & Scene Controls -->
+            <div class="bg-zinc-900/95 px-4 sm:px-6 py-3.5 border-t border-zinc-800 space-y-2.5">
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="reel-progress-bar" class="h-full bg-gradient-to-r from-red-500 via-pink-500 to-cyan-400 w-0 transition-all duration-100"></div>
+                </div>
+                <!-- Scene Jump Pills -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button onclick="jumpToScene(0)" class="scene-pill px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium">1. Intro</button>
+                        <button onclick="jumpToScene(1)" class="scene-pill px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium">2. 5 Akun</button>
+                        <button onclick="jumpToScene(2)" class="scene-pill px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium">3. Showcase</button>
+                        <button onclick="jumpToScene(3)" class="scene-pill px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium">4. Keahlian</button>
+                        <button onclick="jumpToScene(4)" class="scene-pill px-2.5 py-1 rounded-lg bg-pink-600/30 border border-pink-500/40 hover:bg-pink-600/50 text-pink-200 font-semibold">5. Outro @alfisarin_</button>
+                    </div>
+                    <span class="text-zinc-500 hidden sm:inline">Tip: Nyalakan volume perangkat untuk mendengar SFX transisi & motion</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI FOTO PROFIL ASLI (FORMAT .JPEG SESUAI FILE DI GITHUB)
+        // 1. alfisarin.jpeg   -> Foto profil @alfisarin_
+        // 2. sarin_edits.jpeg -> Logo SARIN⊗ EDITS (@sarin_edits & @sarin_edits7)
+        // 3. sarin19.jpeg     -> Logo S19 ARIN (@sarin.19)
+        // =========================================================================
+        const PROFILE_AVATARS = {
+            ig: "./alfisarin.jpeg",
+            igEdits: "./sarin_edits.jpeg",
+            ytMain: "./sarin19.jpeg",
+            ttEdits: "./sarin_edits.jpeg",
+            ytEdits: "./sarin_edits.jpeg"
+        };
+
+        // Memuat foto profil custom dari localStorage jika user pernah mengunggahnya
+        function loadSavedAvatars() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('sarin_custom_avatars') || '{}');
+                if (saved.ig) PROFILE_AVATARS.ig = saved.ig;
+                if (saved.edits) {
+                    PROFILE_AVATARS.igEdits = saved.edits;
+                    PROFILE_AVATARS.ttEdits = saved.edits;
+                    PROFILE_AVATARS.ytEdits = saved.edits;
+                }
+                if (saved.ytMain) PROFILE_AVATARS.ytMain = saved.ytMain;
+            } catch (e) {
+                console.warn('Gagal membaca avatar tersimpan:', e);
+            }
+        }
+
+        function handleAvatarUpload(event, key) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try {
+                    const saved = JSON.parse(localStorage.getItem('sarin_custom_avatars') || '{}');
+                    saved[key] = dataUrl;
+                    localStorage.setItem('sarin_custom_avatars', JSON.stringify(saved));
+                } catch (err) {
+                    console.warn('Storage penuh, menerapkan sementara:', err);
+                }
+                if (key === 'ig') PROFILE_AVATARS.ig = dataUrl;
+                if (key === 'edits') {
+                    PROFILE_AVATARS.igEdits = dataUrl;
+                    PROFILE_AVATARS.ttEdits = dataUrl;
+                    PROFILE_AVATARS.ytEdits = dataUrl;
+                }
+                if (key === 'ytMain') PROFILE_AVATARS.ytMain = dataUrl;
+                initProfileAvatars();
+                showToast('Foto profil berhasil diperbarui!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCustomAvatars() {
+            localStorage.removeItem('sarin_custom_avatars');
+            PROFILE_AVATARS.ig = "./alfisarin.jpeg";
+            PROFILE_AVATARS.igEdits = "./sarin_edits.jpeg";
+            PROFILE_AVATARS.ytMain = "./sarin19.jpeg";
+            PROFILE_AVATARS.ttEdits = "./sarin_edits.jpeg";
+            PROFILE_AVATARS.ytEdits = "./sarin_edits.jpeg";
+            initProfileAvatars();
+            showToast('Foto profil dikembalikan ke file default (.jpeg)');
+        }
+
+        // Fungsi pembuat avatar SVG tajam sebagai cadangan jika file gambar gagal dimuat
+        function createStyledAvatarSVG(label, bgStart, bgEnd) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${bgStart}"/>
+                        <stop offset="100%" stop-color="${bgEnd}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="120" height="120" rx="60" fill="url(#g)"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="36">${label}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function initProfileAvatars() {
+            const configs = [
+                { id: "avatar-ig", url: PROFILE_AVATARS.ig, fallback: createStyledAvatarSVG("AS", "#ec4899", "#8b5cf6") },
+                { id: "avatar-ig-edits", url: PROFILE_AVATARS.igEdits, fallback: createStyledAvatarSVG("SE7", "#d946ef", "#9333ea") },
+                { id: "avatar-yt-main", url: PROFILE_AVATARS.ytMain, fallback: createStyledAvatarSVG("S19", "#ef4444", "#991b1b") },
+                { id: "avatar-tt-edits", url: PROFILE_AVATARS.ttEdits, fallback: createStyledAvatarSVG("SE", "#06b6d4", "#e11d48") },
+                { id: "avatar-yt-edits", url: PROFILE_AVATARS.ytEdits, fallback: createStyledAvatarSVG("S⊗", "#f43f5e", "#d97706") }
+            ];
+
+            configs.forEach(cfg => {
+                const img = document.getElementById(cfg.id);
+                if (!img) return;
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = cfg.fallback;
+                };
+                img.src = cfg.url;
+            });
+        }
+
+        // Data Portofolio
+        const defaultProjects = [
+            {
+                id: 1,
+                title: "Velocity Beat-Sync — TikTok Viral Edit",
+                category: "shorts",
+                ratio: "9:16",
+                duration: "0:28",
+                source: "TikTok & YT @sarin_edits",
+                views: "Popular Edit",
+                url: "https://www.tiktok.com/@sarin_edits",
+                gradient: "from-cyan-950 via-zinc-900 to-rose-950",
+                tags: ["Velocity", "Beat-Sync", "60fps"],
+                description: "Sinkronisasi ketukan presisi tinggi dengan kurva speed-ramping mulus dan efek glow khas @sarin_edits."
+            },
+            {
+                id: 2,
+                title: "X-Men & Marvel Cinematic Showreel",
+                category: "landscape",
+                ratio: "16:9",
+                duration: "1:45",
+                source: "YouTube @sarin.19",
+                views: "Featured 16:9",
+                url: "https://youtube.com/@sarin.19",
+                gradient: "from-red-950 via-zinc-900 to-amber-950",
+                tags: ["16:9", "Sound Design", "Color Grade"],
+                description: "Kompilasi adegan ikonik dengan transisi match-cut mulus, riser SFX berlapis, dan color grading kontras."
+            },
+            {
+                id: 3,
+                title: "Instagram Reels Visual Transition",
+                category: "shorts",
+                ratio: "9:16",
+                duration: "0:24",
+                source: "Instagram @sarin_edits7",
+                views: "Reels Showcase",
+                url: "https://instagram.com/sarin_edits7",
+                gradient: "from-fuchsia-950 via-zinc-900 to-purple-950",
+                tags: ["IG Reels", "Masking", "Smooth Cut"],
+                description: "Eksperimen transisi rotoscoping dan masking bersih yang dirancang khusus untuk retensi tinggi di Instagram Reels."
+            },
+            {
+                id: 4,
+                title: "2.5D Parallax & Cutout Motion Intro",
+                category: "landscape",
+                ratio: "16:9",
+                duration: "0:42",
+                source: "YouTube @sarin.19",
+                views: "Motion Graphics",
+                url: "https://youtube.com/@sarin.19",
+                gradient: "from-blue-950 via-zinc-900 to-indigo-950",
+                tags: ["2.5D Parallax", "Cutout", "Keyframes"],
+                description: "Pemisahan subjek dari latar belakang dengan pergerakan kamera 2.5D dan tipografi kinetik modern."
+            },
+            {
+                id: 5,
+                title: "High-FPS Character Tribute Short",
+                category: "shorts",
+                ratio: "9:16",
+                duration: "0:32",
+                source: "YT & TikTok @sarin_edits",
+                views: "Trending Short",
+                url: "https://youtube.com/@sarin_edits",
+                gradient: "from-rose-950 via-zinc-900 to-orange-950",
+                tags: ["1080p 60fps", "Twixtor", "SFX"],
+                description: "Interpolasi frame 60fps ultra-halus dipadukan dengan bass impact dan pergeseran kamera dinamis."
+            },
+            {
+                id: 6,
+                title: "Creator Aesthetic & BTS Reel",
+                category: "shorts",
+                ratio: "9:16",
+                duration: "0:35",
+                source: "Instagram @alfisarin_",
+                views: "Personal Brand",
+                url: "https://instagram.com/alfisarin_",
+                gradient: "from-pink-950 via-zinc-900 to-zinc-950",
+                tags: ["Storytelling", "Clean Cuts", "Color"],
+                description: "Gaya penyuntingan personal yang rapi dan estetik untuk konten keseharian maupun personal branding."
+            }
+        ];
+
+        let projects = [...defaultProjects];
+        try {
+            const extraProjects = JSON.parse(localStorage.getItem('sarin_custom_projects') || '[]');
+            if (Array.isArray(extraProjects) && extraProjects.length > 0) {
+                projects = [...extraProjects, ...defaultProjects];
+            }
+        } catch (e) {
+            console.warn('Gagal memuat proyek tambahan:', e);
+        }
+
+        function handleAddProject(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-proj-title').value.trim();
+            const source = document.getElementById('new-proj-source').value;
+            const category = document.getElementById('new-proj-category').value;
+            const duration = document.getElementById('new-proj-duration').value.trim() || '0:30';
+            const url = document.getElementById('new-proj-url').value.trim();
+            const description = document.getElementById('new-proj-desc').value.trim();
+
+            const newProj = {
+                id: Date.now(),
+                title,
+                category,
+                ratio: category === 'shorts' ? '9:16' : '16:9',
+                duration,
+                source,
+                views: 'New Release',
+                url: url || 'https://youtube.com/@sarin.19',
+                gradient: category === 'shorts' ? 'from-cyan-950 via-zinc-900 to-pink-950' : 'from-red-950 via-zinc-900 to-zinc-900',
+                tags: [category === 'shorts' ? '9:16' : '16:9', '1080p 60fps', 'Custom'],
+                description
+            };
+
+            projects.unshift(newProj);
+            try {
+                const existing = JSON.parse(localStorage.getItem('sarin_custom_projects') || '[]');
+                existing.unshift(newProj);
+                localStorage.setItem('sarin_custom_projects', JSON.stringify(existing));
+            } catch (err) {
+                console.warn('Gagal menyimpan proyek ke localStorage:', err);
+            }
+
+            e.target.reset();
+            closeCustomizeModal();
+            filterProjects('all');
+            showToast('Karya video baru berhasil ditambahkan!');
+        }
+
+        function openCustomizeModal() {
+            const cm = document.getElementById('customize-modal');
+            cm.classList.remove('hidden');
+            cm.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCustomizeModal() {
+            const cm = document.getElementById('customize-modal');
+            cm.classList.add('hidden');
+            cm.classList.remove('flex');
+        }
+
+        const gridContainer = document.getElementById('portfolio-grid');
+
+        function renderProjects(filter = 'all') {
+            gridContainer.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? projects 
+                : projects.filter(item => item.category === filter);
+
+            filtered.forEach(project => {
+                const isShort = project.category === 'shorts';
+                const card = document.createElement('div');
+                card.className = "group rounded-3xl bg-brand-card border border-brand-border overflow-hidden hover:border-red-500/40 transition-all duration-300 flex flex-col justify-between shadow-lg";
+                
+                card.innerHTML = `
+                    <div>
+                        <div onclick="openModal(${project.id})" class="relative h-52 bg-gradient-to-br ${project.gradient} p-5 flex flex-col justify-between cursor-pointer overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-semibold text-zinc-200 border border-white/10">
+                                    <i data-lucide="${isShort ? 'smartphone' : 'monitor'}" class="w-3 h-3 text-red-400"></i>
+                                    ${project.ratio}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-[11px] font-mono text-zinc-300 border border-white/10">
+                                    ${project.duration}
+                                </span>
+                            </div>
+
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-red-600 group-hover:border-red-500 transition-all duration-300 shadow-xl">
+                                    <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between relative z-10 text-[11px] text-zinc-300/90 font-medium">
+                                <span>${project.source}</span>
+                                <span class="text-red-400 font-semibold">${project.views}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <h3 onclick="openModal(${project.id})" class="font-display font-bold text-lg text-white group-hover:text-red-400 transition-colors cursor-pointer mb-2">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                                ${project.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-0 flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400">${tag}</span>`).join('')}
+                        </div>
+                        <button onclick="openModal(${project.id})" class="text-xs font-semibold text-zinc-300 hover:text-white inline-flex items-center gap-1 shrink-0">
+                            <span>Detail</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-red-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-zinc-400');
+                } else {
+                    btn.classList.remove('bg-red-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-zinc-400');
+                }
+            });
+            renderProjects(category);
+        }
+
+        const modal = document.getElementById('video-modal');
+        function openModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-badge').textContent = `${project.ratio} • ${project.source}`;
+            document.getElementById('modal-desc').textContent = project.description;
+            document.getElementById('modal-direct-link').innerHTML = project.url
+                ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold shadow-md transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Buka Langsung Video Ini</span>
+                   </a>`
+                : '';
+            document.getElementById('modal-tags').innerHTML = project.tags
+                .map(t => `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">#${t}</span>`)
+                .join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function copyHandle(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Handle ${text} berhasil disalin!`);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showToast('Brief terkirim! Silakan lanjutkan DM ke @alfisarin_');
+            e.target.reset();
+        }
+
+        // =========================================================================
+        // TONE.JS PROCEDURAL SOUND EFFECT ENGINE (WHOOSH, IMPACT, POP, CHIME)
+        // =========================================================================
+        let sfxMuted = false;
+        let audioReady = false;
+
+        async function ensureAudioStarted() {
+            if (typeof Tone === 'undefined') return;
+            if (!audioReady) {
+                await Tone.start();
+                audioReady = true;
+            }
+        }
+
+        function playMotionSFX(type) {
+            if (sfxMuted || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.context.resume();
+                }
+
+                if (type === 'whoosh') {
+                    // Efek suara transisi sapuan udara (Filtered Noise Sweep)
+                    const noise = new Tone.Noise("pink").start();
+                    const filter = new Tone.Filter({ type: "bandpass", frequency: 220, Q: 2.2 }).toDestination();
+                    const gain = new Tone.Gain(0.01).connect(filter);
+                    noise.connect(gain);
+
+                    const now = Tone.now();
+                    filter.frequency.exponentialRampToValueAtTime(2400, now + 0.25);
+                    filter.frequency.exponentialRampToValueAtTime(180, now + 0.55);
+                    gain.gain.linearRampToValueAtTime(0.35, now + 0.22);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+                    setTimeout(() => { noise.stop(); noise.dispose(); filter.dispose(); gain.dispose(); }, 650);
+                } 
+                else if (type === 'impact') {
+                    // Efek dentuman bass sinematik saat judul/foto utama muncul
+                    const membrane = new Tone.MembraneSynth({
+                        pitchDecay: 0.08,
+                        octaves: 6,
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.005, decay: 0.45, sustain: 0.01, release: 0.4 }
+                    }).toDestination();
+                    membrane.volume.value = -4;
+                    membrane.triggerAttackRelease("C1", "8n");
+                    setTimeout(() => membrane.dispose(), 900);
+                } 
+                else if (type === 'pop') {
+                    // Efek pop tajam saat kartu/elemen muncul berurutan
+                    const synth = new Tone.Synth({
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.005, decay: 0.09, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    synth.volume.value = -10;
+                    synth.triggerAttackRelease("G5", "32n");
+                    setTimeout(() => synth.dispose(), 300);
+                } 
+                else if (type === 'outro') {
+                    // Chord sinematik mewah saat bagian penutupan @alfisarin_ muncul
+                    const poly = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.08, decay: 0.6, sustain: 0.3, release: 1.4 }
+                    }).toDestination();
+                    poly.volume.value = -8;
+                    poly.triggerAttackRelease(["C4", "G4", "B4", "E5"], "1n");
+                    setTimeout(() => poly.dispose(), 2200);
+                }
+            } catch (err) {
+                console.warn("SFX skipped:", err);
+            }
+        }
+
+        function toggleShowreelMute() {
+            sfxMuted = !sfxMuted;
+            const btn = document.getElementById('sfx-toggle-btn');
+            const text = document.getElementById('sfx-text');
+            const icon = document.getElementById('sfx-icon');
+            if (sfxMuted) {
+                text.textContent = 'SFX OFF';
+                btn.classList.replace('text-emerald-400', 'text-zinc-400');
+                icon.setAttribute('data-lucide', 'volume-x');
+            } else {
+                text.textContent = 'SFX ON';
+                btn.classList.replace('text-zinc-400', 'text-emerald-400');
+                icon.setAttribute('data-lucide', 'volume-2');
+                playMotionSFX('pop');
+            }
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // MOTION SHOWREEL SEQUENCER (5 ADEGAN + TRANSISI + OUTRO @ALFISARIN_)
+        // =========================================================================
+        let showreelTimers = [];
+        let progressInterval = null;
+        let showreelStartTime = 0;
+        const TOTAL_REEL_MS = 19500; // Total durasi ~19.5 detik
+
+        const SCENE_STARTS = [0, 3600, 7600, 11600, 14800];
+
+        function clearShowreelTimers() {
+            showreelTimers.forEach(t => clearTimeout(t));
+            showreelTimers = [];
+            if (progressInterval) clearInterval(progressInterval);
+        }
+
+        function triggerTransitionWipe() {
+            playMotionSFX('whoosh');
+            const shutter = document.getElementById('reel-shutter');
+            const flash = document.getElementById('reel-flash');
+            shutter.classList.remove('hidden');
+            shutter.classList.remove('anim-shutter');
+            void shutter.offsetWidth; // force reflow
+            shutter.classList.add('anim-shutter');
+
+            flash.style.opacity = '0.35';
+            setTimeout(() => { flash.style.opacity = '0'; }, 140);
+            setTimeout(() => { shutter.classList.add('hidden'); }, 660);
+        }
+
+        function updateScenePills(activeIdx) {
+            document.querySelectorAll('.scene-pill').forEach((pill, i) => {
+                if (i === activeIdx) {
+                    pill.classList.add('ring-2', 'ring-red-500', 'text-white');
+                } else {
+                    pill.classList.remove('ring-2', 'ring-red-500', 'text-white');
+                }
+            });
+        }
+
+        function renderShowreelScene(sceneIndex) {
+            const stage = document.getElementById('reel-content');
+            const label = document.getElementById('reel-scene-label');
+            const glow = document.getElementById('reel-ambient-glow');
+            updateScenePills(sceneIndex);
+
+            const igSrc = document.getElementById('avatar-ig')?.src || PROFILE_AVATARS.ig;
+            const editsSrc = document.getElementById('avatar-tt-edits')?.src || PROFILE_AVATARS.ttEdits;
+            const sarin19Src = document.getElementById('avatar-yt-main')?.src || PROFILE_AVATARS.ytMain;
+
+            if (sceneIndex === 0) {
+                // ADEGAN 1: KINETIC INTRO
+                label.textContent = "SCENE 01 / 05 — KINETIC INTRO";
+                glow.className = "absolute w-[440px] h-[440px] bg-red-600/25 rounded-full blur-[110px] transition-all duration-700";
+                playMotionSFX('impact');
+
+                stage.innerHTML = `
+                    <div class="text-center space-y-3 sm:space-y-5 max-w-3xl">
+                        <div class="anim-slide-up inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900/90 border border-red-500/40 text-[11px] sm:text-xs font-semibold text-red-400">
+                            <span>VIDEO EDITOR PORTFOLIO SHOWREEL</span>
+                        </div>
+                        <h2 class="anim-slam font-display font-bold text-3xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-none">
+                            ALFI <span class="text-red-500">SARIN</span>
+                        </h2>
+                        <p id="s1-sub" class="opacity-0 text-xs sm:text-lg text-zinc-300 font-medium tracking-wide">
+                            High-Retention Visual Storytelling • Velocity • 1080p 60fps
+                        </p>
+                    </div>
+                `;
+                showreelTimers.push(setTimeout(() => {
+                    const sub = document.getElementById('s1-sub');
+                    if (sub) { sub.classList.remove('opacity-0'); sub.classList.add('anim-slide-up'); playMotionSFX('pop'); }
+                }, 650));
+            }
+            else if (sceneIndex === 1) {
+                // ADEGAN 2: 5 EKOSISTEM AKUN & LOGO
+                label.textContent = "SCENE 02 / 05 — CREATOR ECOSYSTEM";
+                glow.className = "absolute w-[460px] h-[460px] bg-cyan-500/20 rounded-full blur-[110px] transition-all duration-700";
+                playMotionSFX('impact');
+
+                stage.innerHTML = `
+                    <div class="w-full max-w-4xl text-center space-y-4 sm:space-y-6">
+                        <div class="anim-slide-up">
+                            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-cyan-400">Multi-Platform Identity</span>
+                            <h3 class="font-display font-bold text-xl sm:text-4xl text-white mt-1">5 Kanal & Akun Resmi</h3>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-4 pt-1">
+                            <div id="eco-0" class="opacity-0 p-3 rounded-2xl bg-zinc-900/90 border border-pink-500/40 flex flex-col items-center">
+                                <img src="${igSrc}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-pink-500 mb-2">
+                                <span class="text-[11px] sm:text-xs font-bold text-white">@alfisarin_</span>
+                                <span class="text-[9px] text-pink-400">Instagram</span>
+                            </div>
+                            <div id="eco-1" class="opacity-0 p-3 rounded-2xl bg-zinc-900/90 border border-fuchsia-500/40 flex flex-col items-center">
+                                <img src="${editsSrc}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-fuchsia-500 mb-2">
+                                <span class="text-[11px] sm:text-xs font-bold text-white">@sarin_edits7</span>
+                                <span class="text-[9px] text-fuchsia-400">IG Reels</span>
+                            </div>
+                            <div id="eco-2" class="opacity-0 p-3 rounded-2xl bg-zinc-900/90 border border-red-500/40 flex flex-col items-center">
+                                <img src="${sarin19Src}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-red-500 mb-2">
+                                <span class="text-[11px] sm:text-xs font-bold text-white">@sarin.19</span>
+                                <span class="text-[9px] text-red-400">YouTube</span>
+                            </div>
+                            <div id="eco-3" class="opacity-0 p-3 rounded-2xl bg-zinc-900/90 border border-cyan-500/40 flex flex-col items-center">
+                                <img src="${editsSrc}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-cyan-400 mb-2">
+                                <span class="text-[11px] sm:text-xs font-bold text-white">@sarin_edits</span>
+                                <span class="text-[9px] text-cyan-400">TikTok</span>
+                            </div>
+                            <div id="eco-4" class="opacity-0 col-span-3 sm:col-span-1 p-3 rounded-2xl bg-zinc-900/90 border border-rose-500/40 flex flex-col items-center">
+                                <img src="${editsSrc}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-rose-500 mb-2">
+                                <span class="text-[11px] sm:text-xs font-bold text-white">@sarin_edits</span>
+                                <span class="text-[9px] text-rose-400">YT Shorts</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                [0, 1, 2, 3, 4].forEach((idx) => {
+                    showreelTimers.push(setTimeout(() => {
+                        const el = document.getElementById(`eco-${idx}`);
+                        if (el) { el.classList.remove('opacity-0'); el.classList.add('anim-pop'); playMotionSFX('pop'); }
+                    }, 300 + idx * 240));
+                });
+            }
+            else if (sceneIndex === 2) {
+                // ADEGAN 3: SHOWCASE KARYA (SHORTS 9:16 & LANDSCAPE 16:9)
+                label.textContent = "SCENE 03 / 05 — CURATED WORKS";
+                glow.className = "absolute w-[460px] h-[460px] bg-amber-500/20 rounded-full blur-[110px] transition-all duration-700";
+                playMotionSFX('impact');
+
+                stage.innerHTML = `
+                    <div class="w-full max-w-4xl space-y-4">
+                        <div class="text-center anim-slide-up">
+                            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-400">Curated Portfolio</span>
+                            <h3 class="font-display font-bold text-xl sm:text-4xl text-white">Shorts (9:16) & Landscape (16:9)</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                            <div id="work-0" class="opacity-0 p-4 rounded-2xl bg-gradient-to-br from-cyan-950 to-zinc-900 border border-cyan-500/30">
+                                <span class="px-2 py-0.5 rounded bg-black/60 text-[10px] font-bold text-cyan-300">9:16 • TIKTOK & YT</span>
+                                <h4 class="font-display font-bold text-sm sm:text-base text-white mt-2">Velocity Beat-Sync Edit</h4>
+                                <p class="text-[11px] text-zinc-400 mt-1">Speed-ramping presisi & glow accents khas @sarin_edits.</p>
+                            </div>
+                            <div id="work-1" class="opacity-0 p-4 rounded-2xl bg-gradient-to-br from-red-950 to-zinc-900 border border-red-500/30">
+                                <span class="px-2 py-0.5 rounded bg-black/60 text-[10px] font-bold text-red-300">16:9 • YOUTUBE @SARIN.19</span>
+                                <h4 class="font-display font-bold text-sm sm:text-base text-white mt-2">Cinematic Marvel Showreel</h4>
+                                <p class="text-[11px] text-zinc-400 mt-1">Match-cut mulus, riser SFX berlapis & color grading.</p>
+                            </div>
+                            <div id="work-2" class="opacity-0 p-4 rounded-2xl bg-gradient-to-br from-fuchsia-950 to-zinc-900 border border-fuchsia-500/30">
+                                <span class="px-2 py-0.5 rounded bg-black/60 text-[10px] font-bold text-fuchsia-300">9:16 • IG @SARIN_EDITS7</span>
+                                <h4 class="font-display font-bold text-sm sm:text-base text-white mt-2">Reels Masking Transition</h4>
+                                <p class="text-[11px] text-zinc-400 mt-1">Rotoscoping bersih & transisi dinamis retensi tinggi.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                [0, 1, 2].forEach((idx) => {
+                    showreelTimers.push(setTimeout(() => {
+                        const el = document.getElementById(`work-${idx}`);
+                        if (el) { el.classList.remove('opacity-0'); el.classList.add('anim-slam'); playMotionSFX('pop'); }
+                    }, 350 + idx * 320));
+                });
+            }
+            else if (sceneIndex === 3) {
+                // ADEGAN 4: KEAHLIAN & WORKFLOW
+                label.textContent = "SCENE 04 / 05 — EDITING CRAFT";
+                glow.className = "absolute w-[440px] h-[440px] bg-emerald-500/20 rounded-full blur-[110px] transition-all duration-700";
+                playMotionSFX('impact');
+
+                stage.innerHTML = `
+                    <div class="w-full max-w-3xl text-center space-y-5">
+                        <div class="anim-slide-up">
+                            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-400">Editing Workflow</span>
+                            <h3 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">Standar Kualitas Produksi</h3>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div id="skill-0" class="opacity-0 p-3.5 rounded-2xl bg-zinc-900/90 border border-red-500/30">
+                                <div class="text-red-400 font-display font-bold text-sm sm:text-base">Beat-Sync</div>
+                                <div class="text-[10px] sm:text-xs text-zinc-400 mt-1">Dynamic Pacing</div>
+                            </div>
+                            <div id="skill-1" class="opacity-0 p-3.5 rounded-2xl bg-zinc-900/90 border border-amber-500/30">
+                                <div class="text-amber-400 font-display font-bold text-sm sm:text-base">2.5D Motion</div>
+                                <div class="text-[10px] sm:text-xs text-zinc-400 mt-1">Parallax & Roto</div>
+                            </div>
+                            <div id="skill-2" class="opacity-0 p-3.5 rounded-2xl bg-zinc-900/90 border border-blue-500/30">
+                                <div class="text-blue-400 font-display font-bold text-sm sm:text-base">Color Grade</div>
+                                <div class="text-[10px] sm:text-xs text-zinc-400 mt-1">Cinematic Tone</div>
+                            </div>
+                            <div id="skill-3" class="opacity-0 p-3.5 rounded-2xl bg-zinc-900/90 border border-emerald-500/30">
+                                <div class="text-emerald-400 font-display font-bold text-sm sm:text-base">SFX Layer</div>
+                                <div class="text-[10px] sm:text-xs text-zinc-400 mt-1">Punchy Audio</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                [0, 1, 2, 3].forEach((idx) => {
+                    showreelTimers.push(setTimeout(() => {
+                        const el = document.getElementById(`skill-${idx}`);
+                        if (el) { el.classList.remove('opacity-0'); el.classList.add('anim-pop'); playMotionSFX('pop'); }
+                    }, 250 + idx * 220));
+                });
+            }
+            else if (sceneIndex === 4) {
+                // ADEGAN 5: OUTRO PENUTUPAN (@ALFISARIN_ + FOTO + LOGO SARIN.19 & SARIN_EDITS)
+                label.textContent = "SCENE 05 / 05 — OUTRO (@ALFISARIN_)";
+                glow.className = "absolute w-[500px] h-[500px] bg-pink-600/25 rounded-full blur-[120px] transition-all duration-700";
+                playMotionSFX('impact');
+                setTimeout(() => playMotionSFX('outro'), 220);
+
+                stage.innerHTML = `
+                    <div class="w-full max-w-3xl flex flex-col items-center text-center space-y-3 sm:space-y-4">
+                        <span class="anim-slide-up text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-pink-400">
+                            THANKS FOR WATCHING • LET'S COLLAB
+                        </span>
+
+                        <!-- Orbit Komposisi 3 Identitas Utama: sarin.19 (Kiri) - @alfisarin_ (Tengah Utama) - sarin_edits (Kanan) -->
+                        <div class="relative flex items-center justify-center gap-4 sm:gap-8 py-1">
+                            <!-- Logo sarin.19 -->
+                            <div id="outro-left" class="opacity-0 flex flex-col items-center">
+                                <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full p-[2px] bg-gradient-to-tr from-red-600 to-zinc-700 shadow-xl anim-float">
+                                    <img src="${sarin19Src}" alt="Logo @sarin.19" class="w-full h-full object-cover rounded-full bg-black">
+                                </div>
+                                <span class="mt-1.5 px-2 py-0.5 rounded-full bg-zinc-900/90 border border-red-500/40 text-[10px] sm:text-xs font-bold text-red-400">
+                                    @sarin.19
+                                </span>
+                            </div>
+
+                            <!-- Foto Utama Instagram @alfisarin_ -->
+                            <div id="outro-center" class="anim-slam relative flex flex-col items-center">
+                                <div class="relative">
+                                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 anim-ring"></div>
+                                    <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full p-[3px] bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 shadow-2xl shadow-pink-500/30">
+                                        <img src="${igSrc}" alt="Foto Profil @alfisarin_" class="w-full h-full object-cover rounded-full bg-zinc-900">
+                                    </div>
+                                    <span class="absolute -bottom-1 -right-1 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 border-2 border-zinc-950 flex items-center justify-center text-white shadow-lg">
+                                        <i data-lucide="instagram" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Logo sarin_edits -->
+                            <div id="outro-right" class="opacity-0 flex flex-col items-center">
+                                <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 via-amber-400 to-rose-500 shadow-xl anim-float" style="animation-delay: 0.7s;">
+                                    <img src="${editsSrc}" alt="Logo @sarin_edits" class="w-full h-full object-cover rounded-full bg-black">
+                                </div>
+                                <span class="mt-1.5 px-2 py-0.5 rounded-full bg-zinc-900/90 border border-cyan-500/40 text-[10px] sm:text-xs font-bold text-cyan-300">
+                                    @sarin_edits
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Handle Utama @alfisarin_ -->
+                        <div id="outro-handle" class="opacity-0 space-y-1.5">
+                            <a href="https://instagram.com/alfisarin_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-pink-600 via-rose-600 to-amber-500 text-white font-display font-bold text-lg sm:text-2xl tracking-tight shadow-lg shadow-pink-600/30 hover:scale-105 transition-transform">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                                <span>@alfisarin_</span>
+                            </a>
+                            <p class="text-[11px] sm:text-xs text-zinc-400">
+                                Follow & DM Instagram <strong class="text-white">@alfisarin_</strong> • Subscribe <strong class="text-red-400">@sarin.19</strong> & <strong class="text-cyan-400">@sarin_edits</strong>
+                            </p>
+                        </div>
+                    </div>
+                `;
+
+                showreelTimers.push(setTimeout(() => {
+                    const left = document.getElementById('outro-left');
+                    const right = document.getElementById('outro-right');
+                    if (left) { left.classList.remove('opacity-0'); left.classList.add('anim-pop'); }
+                    if (right) { right.classList.remove('opacity-0'); right.classList.add('anim-pop'); }
+                    playMotionSFX('pop');
+                }, 420));
+
+                showreelTimers.push(setTimeout(() => {
+                    const handle = document.getElementById('outro-handle');
+                    if (handle) { handle.classList.remove('opacity-0'); handle.classList.add('anim-slide-up'); }
+                    playMotionSFX('pop');
+                    lucide.createIcons();
+                }, 820));
+            }
+
+            lucide.createIcons();
+        }
+
+        function startShowreelSequence(startScene = 0) {
+            clearShowreelTimers();
+            const offsetMs = SCENE_STARTS[startScene] || 0;
+            showreelStartTime = Date.now() - offsetMs;
+
+            // Render adegan awal segera
+            renderShowreelScene(startScene);
+
+            // Jadwalkan transisi + adegan berikutnya
+            for (let i = startScene + 1; i < SCENE_STARTS.length; i++) {
+                const delay = SCENE_STARTS[i] - offsetMs;
+                showreelTimers.push(setTimeout(() => {
+                    triggerTransitionWipe();
+                }, Math.max(0, delay - 280)));
+
+                showreelTimers.push(setTimeout(() => {
+                    renderShowreelScene(i);
+                }, delay));
+            }
+
+            // Update progress bar & timecode 60fps-style
+            progressInterval = setInterval(() => {
+                const elapsed = Date.now() - showreelStartTime;
+                const pct = Math.min(100, (elapsed / TOTAL_REEL_MS) * 100);
+                const bar = document.getElementById('reel-progress-bar');
+                if (bar) bar.style.width = `${pct}%`;
+
+                const secs = Math.floor(elapsed / 1000);
+                const frames = Math.floor(((elapsed % 1000) / 1000) * 60);
+                const tc = document.getElementById('reel-timecode');
+                if (tc && elapsed <= TOTAL_REEL_MS) {
+                    tc.textContent = `00:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+                }
+
+                if (elapsed >= TOTAL_REEL_MS) {
+                    clearInterval(progressInterval);
+                }
+            }, 33);
+        }
+
+        async function openMotionShowreel() {
+            await ensureAudioStarted();
+            const modal = document.getElementById('motion-showreel-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+            startShowreelSequence(0);
+        }
+
+        async function replayMotionShowreel() {
+            await ensureAudioStarted();
+            triggerTransitionWipe();
+            setTimeout(() => startShowreelSequence(0), 250);
+        }
+
+        async function jumpToScene(sceneIdx) {
+            await ensureAudioStarted();
+            triggerTransitionWipe();
+            setTimeout(() => startShowreelSequence(sceneIdx), 250);
+        }
+
+        function closeMotionShowreel() {
+            clearShowreelTimers();
+            const modal = document.getElementById('motion-showreel-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedAvatars();
+            initProfileAvatars();
+            renderProjects('all');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
