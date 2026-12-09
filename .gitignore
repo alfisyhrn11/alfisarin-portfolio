@@ -1,0 +1,32 @@
+Operating System Files
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+Editor & IDE Directories
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+Node & Build Artifacts (if using local tools/Tailwind CLI later)
+
+node_modules/
+dist/
+build/
+.cache/
+
+Logs & Environment Variables
+
+.log
+npm-debug.log
+.env
+.env.local
