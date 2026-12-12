@@ -80,3 +80,40 @@ opacity: 1;
 transform: scale(1);
 z-index: 1;
 }
+
+/* Smooth 10-Second Video Edit Payoff / Reverse Showcase Slider */
+.edit-slide {
+position: absolute;
+inset: 0;
+opacity: 0;
+transform: scale(1.03);
+transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 10s linear;
+pointer-events: none;
+cursor: pointer;
+}
+
+.edit-slide.active {
+opacity: 1;
+transform: scale(1);
+z-index: 10;
+pointer-events: auto;
+}
+
+.edit-progress-bar {
+position: absolute;
+bottom: 0;
+left: 0;
+height: 2.5px;
+width: 0%;
+background: linear-gradient(90deg, #e11d48, #22d3ee);
+z-index: 25;
+}
+
+.edit-progress-bar.animating {
+animation: editSlideProgress 10s linear forwards;
+}
+
+@keyframes editSlideProgress {
+from { width: 0%; }
+to { width: 100%; }
+}
