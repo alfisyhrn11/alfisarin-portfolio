@@ -312,22 +312,13 @@ function initEditShowcaseSliders() {
             const slideEl = document.createElement('div');
             slideEl.className = 'edit-slide';
             slideEl.setAttribute('data-platform-url', clip.platformUrl);
-            slideEl.setAttribute('data-label', `2026 Random Clip #${i + 1}`);
-            slideEl.innerHTML = `
-                <iframe data-src="https://www.youtube.com/embed/${clip.videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${clip.videoId}&start=${clip.start}&end=${endSec}&playsinline=1&rel=0" title="${clip.title}" allow="autoplay; encrypted-media" class="w-full h-full border-0 pointer-events-none scale-110"></iframe>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-3.5">
-                    <span class="text-[11px] font-medium text-white flex items-center gap-1.5"><i class="${clip.icon}"></i> ${clip.title}</span>
-                </div>
-            `;
-            slider.insertBefore(slideEl, dotsWrap);
-        });
-
         const slides = Array.from(slider.querySelectorAll('.edit-slide'));
         let currentIdx = 0;
         let timerId;
 
-        function resetProgressBar() {
+        function resetProgressBar(stepDuration) {
             if (!progressBar) return;
+            progressBar.style.setProperty('--slide-duration', `${stepDuration / 1000}s`);
             progressBar.classList.remove('animating');
             void progressBar.offsetWidth;
             progressBar.classList.add('animating');
@@ -335,17 +326,20 @@ function initEditShowcaseSliders() {
 
         function activateSlide(index) {
             currentIdx = (index + slides.length) % slides.length;
+            const nextIdx = (currentIdx + 1) % slides.length;
 
             slides.forEach((slide, idx) => {
                 const isActive = idx === currentIdx;
+                const isNext = idx === nextIdx;
                 slide.classList.toggle('active', isActive);
 
                 const iframe = slide.querySelector('iframe');
                 if (iframe) {
                     const targetSrc = iframe.getAttribute('data-src');
-                    if (isActive && targetSrc) {
+                    // Preload active and next slide so there is zero buffering delay on transition
+                    if ((isActive || isNext) && targetSrc && !iframe.src) {
                         iframe.src = targetSrc;
-                    } else if (!isActive) {
+                    } else if (!isActive && !isNext) {
                         iframe.removeAttribute('src');
                     }
                 }
@@ -361,7 +355,14 @@ function initEditShowcaseSliders() {
                 });
             }
 
-            resetProgressBar();
+            // Intro channel avatar only shows for 2.5s; video payoff clips play for 10s
+            const stepDuration = currentIdx === 0 ? 2500 : duration;
+            resetProgressBar(stepDuration);
+
+            clearTimeout(timerId);
+            timerId = setTimeout(() => {
+                activateSlide(currentIdx + 1);
+            }, stepDuration);
         }
 
         slides.forEach(slide => {
@@ -383,21 +384,12 @@ function initEditShowcaseSliders() {
                 dot.addEventListener('click', (e) => {
                     e.stopPropagation();
                     activateSlide(idx);
-                    restartLoop();
                 });
                 dotsWrap.appendChild(dot);
             });
         }
 
-        function restartLoop() {
-            clearInterval(timerId);
-            timerId = setInterval(() => {
-                activateSlide(currentIdx + 1);
-            }, duration);
-        }
-
         activateSlide(0);
-        restartLoop();
     });
 }
 
