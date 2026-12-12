@@ -17,7 +17,7 @@ Editor & IDE Directories
 *.swo
 *~
 
-Node & Build Artifacts (if using local tools/Tailwind CLI later)
+Node & Build Artifacts
 
 node_modules/
 dist/
