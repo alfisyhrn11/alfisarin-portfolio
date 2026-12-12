@@ -1,5 +1,5 @@
 /* ==========================================================================
-   INTERACTIVE LOGIC & UI HANDLERS — ALFI SARIN PORTFOLIO
+   INTERACTIVE LOGIC & UI HANDLERS — ALFI SYAHRIN AL QODAR PORTFOLIO
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -21,52 +21,111 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Portfolio Category Filter
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    // 2. Dual Filter System: Discipline (All / Video Editing / IT Repositories) & Format/Stack (3:4, 4:3, 1:1, 16:9, Web/Git)
+    let activeCategory = 'all';
+    let activeTag = 'all';
 
-    filterButtons.forEach(btn => {
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const tagButtons = document.querySelectorAll('.tag-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    const emptyState = document.getElementById('empty-filter-state');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+    function applyPortfolioFilters() {
+        let visibleCount = 0;
+
+        portfolioItems.forEach(item => {
+            const itemCategory = item.getAttribute('data-category');
+            const itemTag = item.getAttribute('data-tag');
+
+            const matchesCategory = activeCategory === 'all' || itemCategory === activeCategory;
+            const matchesTag = activeTag === 'all' || itemTag === activeTag;
+
+            if (matchesCategory && matchesTag) {
+                item.style.display = 'flex';
+                visibleCount++;
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        if (emptyState) {
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+    }
+
+    categoryButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            filterButtons.forEach(b => {
+            categoryButtons.forEach(b => {
                 b.classList.remove('bg-accent', 'text-white');
-                b.classList.add('glass-panel', 'text-zinc-300');
+                b.classList.add('bg-white/5', 'text-zinc-300');
             });
             btn.classList.add('bg-accent', 'text-white');
-            btn.classList.remove('glass-panel', 'text-zinc-300');
+            btn.classList.remove('bg-white/5', 'text-zinc-300');
 
-            const filter = btn.getAttribute('data-filter');
-            portfolioItems.forEach(item => {
-                if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
+            activeCategory = btn.getAttribute('data-category');
+            applyPortfolioFilters();
         });
     });
 
-    // 3. Collaboration Form Handler
+    tagButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tagButtons.forEach(b => {
+                b.classList.remove('bg-white', 'text-obsidian');
+                b.classList.add('bg-white/5', 'text-zinc-300');
+            });
+            btn.classList.add('bg-white', 'text-obsidian');
+            btn.classList.remove('bg-white/5', 'text-zinc-300');
+
+            activeTag = btn.getAttribute('data-tag');
+            applyPortfolioFilters();
+        });
+    });
+
+    if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+            activeCategory = 'all';
+            activeTag = 'all';
+
+            categoryButtons.forEach(b => {
+                const isAll = b.getAttribute('data-category') === 'all';
+                b.classList.toggle('bg-accent', isAll);
+                b.classList.toggle('text-white', isAll);
+                b.classList.toggle('bg-white/5', !isAll);
+                b.classList.toggle('text-zinc-300', !isAll);
+            });
+
+            tagButtons.forEach(b => {
+                const isAll = b.getAttribute('data-tag') === 'all';
+                b.classList.toggle('bg-white', isAll);
+                b.classList.toggle('text-obsidian', isAll);
+                b.classList.toggle('bg-white/5', !isAll);
+                b.classList.toggle('text-zinc-300', !isAll);
+            });
+
+            applyPortfolioFilters();
+        });
+    }
+
+    // 3. Client Project Brief Generator
     const collabForm = document.getElementById('collab-form');
     if (collabForm) {
         collabForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('sender-name').value.trim();
-            const format = document.getElementById('video-format').value;
+            const projectType = document.getElementById('collab-type').value;
             const detail = document.getElementById('project-detail').value.trim();
 
-            const messageDraft = `Hi Alfi (@alfisarin_), I'm ${name}. I'd like to collaborate on a ${format} video project. Details: ${detail}`;
+            const messageDraft = `Hi Alfi Syahrin Al Qodar (@alfisarin_), I'm ${name}. I'd like to start a project (${projectType}). Details: ${detail}`;
 
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(messageDraft)
-                    .then(() => {
-                        showToast('Project brief copied! Ready to paste into @alfisarin_ DM.');
-                    })
-                    .catch(() => {
-                        showToast('Project brief prepared! Please message @alfisarin_.');
-                    });
-            } else {
-                showToast('Project brief prepared! Please message @alfisarin_.');
-            }
+            copyTextToClipboard(
+                messageDraft,
+                'Project brief copied! Ready to send to Alfi Syahrin Al Qodar.'
+            );
             collabForm.reset();
         });
     }
@@ -88,23 +147,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 5. Close Modal on Backdrop Click or Escape Key
-    const videoModal = document.getElementById('video-modal');
-    if (videoModal) {
-        videoModal.addEventListener('click', (e) => {
-            if (e.target === videoModal) {
-                closeVideoModal();
+    const projectModal = document.getElementById('project-modal');
+    if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeProjectModal();
             }
         });
     }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeVideoModal();
+            closeProjectModal();
         }
     });
 });
 
-// Global Helpers for Inline Event Handlers
+// Global Helpers
 let toastTimer;
 
 function showToast(msg) {
@@ -123,33 +182,56 @@ function showToast(msg) {
     }, 3500);
 }
 
-function copyHandle(handle) {
+function copyTextToClipboard(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(handle)
-            .then(() => showToast(`Handle ${handle} copied to clipboard!`))
-            .catch(() => showToast(`Handle: ${handle}`));
+        navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
     } else {
-        showToast(`Handle: ${handle}`);
+        fallbackCopy(text, successMsg);
     }
 }
 
-function openVideoModal(title, desc, url) {
-    const modal = document.getElementById('video-modal');
+function fallbackCopy(text, successMsg) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+        document.execCommand('copy');
+        showToast(successMsg);
+    } catch (err) {
+        showToast(`Ready: ${text}`);
+    }
+    document.body.removeChild(textArea);
+}
+
+function copyHandle(handle) {
+    copyTextToClipboard(handle, `Copied ${handle} to clipboard!`);
+}
+
+function openProjectModal(title, desc, url, badgeText = 'Project Details') {
+    const modal = document.getElementById('project-modal');
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
     const modalLink = document.getElementById('modal-link');
+    const modalBadge = document.getElementById('modal-badge');
 
     if (!modal) return;
 
     modalTitle.textContent = title;
     modalDesc.textContent = desc;
     modalLink.href = url;
+    if (modalBadge) modalBadge.textContent = badgeText;
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 }
 
-function closeVideoModal() {
-    const modal = document.getElementById('video-modal');
+function closeProjectModal() {
+    const modal = document.getElementById('project-modal');
     if (!modal) return;
 
     modal.classList.add('hidden');
