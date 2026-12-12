@@ -312,6 +312,16 @@ function initEditShowcaseSliders() {
             const slideEl = document.createElement('div');
             slideEl.className = 'edit-slide';
             slideEl.setAttribute('data-platform-url', clip.platformUrl);
+            slideEl.setAttribute('data-label', `2026 Random Clip #${i + 1}`);
+            slideEl.innerHTML = `
+                <iframe data-src="https://www.youtube.com/embed/${clip.videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${clip.videoId}&start=${clip.start}&end=${endSec}&playsinline=1&rel=0" title="${clip.title}" allow="autoplay; encrypted-media" class="w-full h-full border-0 pointer-events-none scale-110"></iframe>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-3.5">
+                    <span class="text-[11px] font-medium text-white flex items-center gap-1.5"><i class="${clip.icon}"></i> ${clip.title}</span>
+                </div>
+            `;
+            slider.insertBefore(slideEl, dotsWrap);
+        });
+
         const slides = Array.from(slider.querySelectorAll('.edit-slide'));
         let currentIdx = 0;
         let timerId;
