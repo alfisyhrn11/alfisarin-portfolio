@@ -244,22 +244,78 @@ const RELEASES_2026_POOL = [
         videoId: '_WEX2nKgXuM',
         start: 1,
         title: 'Payoff Cut: Avengers Doomsday (2026)',
-        platformUrl: 'https://www.youtube.com/watch?v=_WEX2nKgXuM&t=10s',
+        platformUrl: 'https://www.youtube.com/watch?v=_WEX2nKgXuM&t=1s',
         icon: 'fa-solid fa-bolt text-amber-400'
     },
     {
         videoId: 'UeYXxbn2qJk',
         start: 4,
         title: 'Reverse/Payoff: Professor X x Magneto (2026)',
-        platformUrl: 'https://www.youtube.com/watch?v=UeYXxbn2qJk&t=11s',
+        platformUrl: 'https://www.youtube.com/watch?v=UeYXxbn2qJk&t=4s',
         icon: 'fa-solid fa-backward-step text-rose-400'
+    },
+    {
+        videoId: 'bY3MgXhsOIA',
+        start: 9,
+        title: 'Payoff Cut: Quicksilver — Montagem Alquimia (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=bY3MgXhsOIA&t=9s',
+        icon: 'fa-solid fa-bolt text-cyan-400'
+    },
+    {
+        videoId: 'JVEKLX2AgSY',
+        start: 6,
+        title: 'Payoff Drop: Scarlet Witch — MALEMO (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=JVEKLX2AgSY&t=6s',
+        icon: 'fa-solid fa-bolt text-rose-500'
+    },
+    {
+        videoId: 'UF3S7_UbTwA',
+        start: 14,
+        title: 'Payoff & Reverse: Jean Grey — Montagem Kuro (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=UF3S7_UbTwA&t=14s',
+        icon: 'fa-solid fa-bolt text-amber-400'
     },
     {
         videoId: 'LuGE86VkE3g',
         start: 16,
         title: 'Payoff Drop: Psylocke — Montagem Arcadia (2026)',
         platformUrl: 'https://www.youtube.com/shorts/LuGE86VkE3g',
-        icon: 'fa-solid fa-bolt text-rose-400'
+        icon: 'fa-solid fa-bolt text-purple-400'
+    },
+    {
+        videoId: '3ejlzs6xm7k',
+        start: 4,
+        title: 'Payoff Loop: Emma Frost — Love Again (2026)',
+        platformUrl: 'https://www.instagram.com/sarin_edits7',
+        icon: 'fa-solid fa-bolt text-purple-300'
+    },
+    {
+        videoId: 'bfg7ClxII7E',
+        start: 6,
+        title: 'Payoff Cut: Magik — Love Again (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=bfg7ClxII7E&t=6s',
+        icon: 'fa-solid fa-bolt text-amber-300'
+    },
+    {
+        videoId: 'CGx50mvmcq0',
+        start: 9,
+        title: 'Payoff Drop: Deadpool — HONRA (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=CGx50mvmcq0&t=9s',
+        icon: 'fa-solid fa-bolt text-red-500'
+    },
+    {
+        videoId: 'LxtSkl5HjJw',
+        start: 11,
+        title: 'Reverse/Payoff: Cable — Montagem Essami (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=LxtSkl5HjJw&t=11s',
+        icon: 'fa-solid fa-backward-step text-cyan-300'
+    },
+    {
+        videoId: 'F3OD9DTD1bU',
+        start: 7,
+        title: 'Payoff Cut: Wolverine — MONTAGEM ALLUVIA (2026)',
+        platformUrl: 'https://www.youtube.com/watch?v=F3OD9DTD1bU&t=7s',
+        icon: 'fa-solid fa-bolt text-amber-400'
     },
     {
         videoId: 'QQ4aMZsBRGM',
@@ -272,15 +328,8 @@ const RELEASES_2026_POOL = [
         videoId: 'ELXy08OLmHE',
         start: 16,
         title: 'Payoff & Reverse: Magneto — STRUCT (2026)',
-        platformUrl: 'https://www.youtube.com/watch?v=ELXy08OLmHE&t=18s',
+        platformUrl: 'https://www.youtube.com/watch?v=ELXy08OLmHE&t=16s',
         icon: 'fa-solid fa-bolt text-amber-400'
-    },
-    {
-        videoId: '3ejlzs6xm7k',
-        start: 4,
-        title: 'Payoff Loop: Emma Frost — Love Again (2026)',
-        platformUrl: 'https://www.instagram.com/sarin_edits7',
-        icon: 'fa-solid fa-bolt text-purple-400'
     }
 ];
 
