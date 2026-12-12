@@ -242,21 +242,21 @@ function initAboutPhotoSlider() {
 const RELEASES_2026_POOL = [
     {
         videoId: '_WEX2nKgXuM',
-        start: 10,
+        start: 1,
         title: 'Payoff Cut: Avengers Doomsday (2026)',
         platformUrl: 'https://www.youtube.com/watch?v=_WEX2nKgXuM&t=10s',
         icon: 'fa-solid fa-bolt text-amber-400'
     },
     {
         videoId: 'UeYXxbn2qJk',
-        start: 11,
+        start: 4,
         title: 'Reverse/Payoff: Professor X x Magneto (2026)',
         platformUrl: 'https://www.youtube.com/watch?v=UeYXxbn2qJk&t=11s',
         icon: 'fa-solid fa-backward-step text-rose-400'
     },
     {
         videoId: 'LuGE86VkE3g',
-        start: 12,
+        start: 16,
         title: 'Payoff Drop: Psylocke — Montagem Arcadia (2026)',
         platformUrl: 'https://www.youtube.com/shorts/LuGE86VkE3g',
         icon: 'fa-solid fa-bolt text-rose-400'
@@ -270,14 +270,14 @@ const RELEASES_2026_POOL = [
     },
     {
         videoId: 'ELXy08OLmHE',
-        start: 18,
+        start: 16,
         title: 'Payoff & Reverse: Magneto — STRUCT (2026)',
         platformUrl: 'https://www.youtube.com/watch?v=ELXy08OLmHE&t=18s',
         icon: 'fa-solid fa-bolt text-amber-400'
     },
     {
         videoId: '3ejlzs6xm7k',
-        start: 10,
+        start: 4,
         title: 'Payoff Loop: Emma Frost — Love Again (2026)',
         platformUrl: 'https://www.instagram.com/sarin_edits7',
         icon: 'fa-solid fa-bolt text-purple-400'
