@@ -86,8 +86,8 @@ z-index: 1;
 position: absolute;
 inset: 0;
 opacity: 0;
-transform: scale(1.03);
-transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 10s linear;
+transform: scale(1.02);
+transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 10s linear;
 pointer-events: none;
 cursor: pointer;
 }
@@ -110,7 +110,7 @@ z-index: 25;
 }
 
 .edit-progress-bar.animating {
-animation: editSlideProgress 10s linear forwards;
+animation: editSlideProgress var(--slide-duration, 10s) linear forwards;
 }
 
 @keyframes editSlideProgress {
