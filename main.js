@@ -270,9 +270,9 @@ const RELEASES_2026_POOL = [
     },
     {
         videoId: 'ELXy08OLmHE',
-        start: 10,
+        start: 18,
         title: 'Payoff & Reverse: Magneto — STRUCT (2026)',
-        platformUrl: 'https://www.youtube.com/watch?v=ELXy08OLmHE&t=10s',
+        platformUrl: 'https://www.youtube.com/watch?v=ELXy08OLmHE&t=18s',
         icon: 'fa-solid fa-bolt text-amber-400'
     },
     {
