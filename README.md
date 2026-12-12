@@ -19,11 +19,12 @@ alfi-syahrin-portfolio/
 └── README.md                # Repository documentation
 
 
+
 🚀 Features
 
 Dual-Discipline Showcase: Filter seamlessly between Video Editing (3:4, 4:3, 1:1, 16:9) and IT & GitHub Repositories (Web / Git).
 
-2026 Payoff / Reverse Auto-Showcase: Each video editing card opens with its channel avatar (@sarin.19, @sarin_edits, @sarin_edits7) for 2.5 seconds before preloading and crossfading smoothly (0.35s) through randomized 10-second payoff/reverse cuts from 2026 releases.
+2026 Payoff / Reverse Auto-Showcase: Each video editing card opens with its channel avatar (@sarin.19, @sarin_edits, @sarin_edits7) for 2.5 seconds before preloading and crossfading smoothly (0.35s) through randomized 10-second payoff/reverse cuts from 2026 releases (featuring Quicksilver, Scarlet Witch, Jean Grey, Psylocke, Emma Frost, Magik, Deadpool, Cable, Wolverine, Magneto, and Cyclops).
 
 Smooth 5-Second Portrait Slider: Automatically cross-fades across up to 5 personal portraits in the About section with dynamic indicator dots and automatic missing-file fallback.
 
