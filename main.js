@@ -161,7 +161,79 @@ document.addEventListener('DOMContentLoaded', () => {
             closeProjectModal();
         }
     });
+
+    // 6. Smooth 5-Second Auto-Fading Portrait Slider (Up to 5 Photos)
+    initAboutPhotoSlider();
 });
+
+function initAboutPhotoSlider() {
+    const sliderContainer = document.getElementById('about-photo-slider');
+    const dotsContainer = document.getElementById('about-slider-dots');
+    if (!sliderContainer) return;
+
+    // Wait briefly so any missing optional images (alfisarin-2..5) cleanly remove themselves via onerror
+    setTimeout(() => {
+        const slides = Array.from(sliderContainer.querySelectorAll('.about-slide-img'));
+        if (slides.length === 0) return;
+
+        let currentIndex = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            slides.forEach((img, idx) => {
+                img.classList.toggle('active', idx === currentIndex);
+            });
+
+            if (dotsContainer) {
+                const dots = dotsContainer.querySelectorAll('button');
+                dots.forEach((dot, idx) => {
+                    if (idx === currentIndex) {
+                        dot.classList.add('w-4', 'bg-accent');
+                        dot.classList.remove('w-1.5', 'bg-white/40');
+                    } else {
+                        dot.classList.remove('w-4', 'bg-accent');
+                        dot.classList.add('w-1.5', 'bg-white/40');
+                    }
+                });
+            }
+        }
+
+        // Build indicator dots matching available photos (max 5)
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            if (slides.length <= 1) {
+                dotsContainer.style.display = 'none';
+            } else {
+                slides.forEach((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', `Photo ${idx + 1}`);
+                    dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === 0 ? 'w-4 bg-accent' : 'w-1.5 bg-white/40'
+                    }`;
+                    dot.addEventListener('click', () => {
+                        showSlide(idx);
+                        restartTimer();
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+            }
+        }
+
+        function restartTimer() {
+            clearInterval(slideInterval);
+            if (slides.length > 1) {
+                slideInterval = setInterval(() => {
+                    showSlide(currentIndex + 1);
+                }, 5000); // 5 seconds per photo
+            }
+        }
+
+        showSlide(0);
+        restartTimer();
+    }, 300);
+}
 
 // Global Helpers
 let toastTimer;
