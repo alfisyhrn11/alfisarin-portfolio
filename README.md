@@ -1,41 +1,25 @@
-Alfi Sarin — Video Editor & Visual Creator Portfolio
+Alfi Syahrin Al Qodar — Video Editor & IT Developer Portfolio
 
-A modern, responsive, dark-themed portfolio website showcasing the creative ecosystem and video editing works of Alfi Sarin.
-
-🌐 Connected Channels & Ecosystem
-
-Personal Instagram: @alfisarin_
-
-Main YouTube Channel: @sarin.19
-
-TikTok & YouTube Shorts: @sarin_edits
-
-Instagram Reels Archive: @sarin_edits7
+Official hybrid portfolio of Alfi Syahrin Al Qodar, showcasing both creative Video Editing projects (crafted 100% in CapCut across 3:4, 4:3, 1:1, and 16:9 aspect ratios) and IT / Web Development Repositories hosted on GitHub (github.com/alfisyhrn11).
 
 📁 Project Structure
 
-alfi-sarin-portfolio/
-├── index.html      # Main HTML structure & Tailwind CSS layout
-├── style.css       # Custom glassmorphism, animations & dark scrollbar styles
-├── main.js         # Category filtering, modal preview, copy-to-clipboard & scroll reveal
-├── .gitignore      # Git ignore rules for OS and editor files
-└── README.md       # Project documentation
+alfi-syahrin-portfolio/
+├── assets/
+│   ├── alfisarin.jpeg    # Personal portrait & @alfisarin_ avatar
+│   ├── sarin-edits.jpeg  # @sarin_edits & @sarin_edits7 channel avatar
+│   └── sarin19.jpeg      # @sarin.19 YouTube channel avatar & 16:9 thumbnail
+├── index.html            # Main portfolio structure (About, GitHub/Platforms, Works & Brief Form)
+├── style.css             # Custom dark glassmorphism, grain texture & reveal styles
+├── main.js               # Dual-track filtering, modal viewer & brief clipboard generator
+├── .gitignore            # Git ignore rules for OS, IDE, and build files
+└── README.md             # Repository documentation
 
 
-🚀 How to Run Locally in VS Code
+🚀 Features
 
-Open the project folder in Visual Studio Code.
+Dual-Discipline Showcase: Filter seamlessly between Video Editing (3:4, 4:3, 1:1, 16:9) and IT & GitHub Repositories (Web / Git).
 
-Install the Live Server extension (by Ritwick Dey).
+Connected Ecosystem: Direct links and one-click handle copying for GitHub (@alfisyhrn11), Personal Instagram (@alfisarin_), YouTube (@sarin.19), TikTok/YT (@sarin_edits), and Instagram Showcase (@sarin_edits7).
 
-Right-click on index.html and select Open with Live Server.
-
-✨ Key Features
-
-Multi-Format Filter: Filter projects seamlessly between 9:16 Shorts/Reels and 16:9 Landscape.
-
-Interactive Showreel Modal: Quick preview overlay for featured video edits.
-
-One-Click Handle Copy & Brief Generator: Automatically formats and copies collaboration briefs to the clipboard for easy DM outreach.
-
-© 2026 Alfi Sarin. All Rights Reserved.
+Zero-Build Static Deployment: Ready to run locally with VS Code Live Server or deploy directly to Vercel / GitHub Pages.
